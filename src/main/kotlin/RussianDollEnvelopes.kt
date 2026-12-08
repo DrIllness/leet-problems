@@ -110,24 +110,20 @@ fun maxEnvelopes(envelopes: Array<IntArray>): Int {
     val tails = IntArray(envelopes.size)
     var size = 0
 
-    for (env in envelopes) {
-        val h = env[1]
-        var left = 0
-        var right = size
-
-        while (left < right) {
-            val mid = left + (right - left) / 2
+    for (e in envelopes) {
+        val h = e[1]
+        var low = 0
+        var high = size
+        while (low < high) {
+            val mid = low + (high - low) / 2
             if (tails[mid] < h) {
-                left = mid + 1
+                low = mid + 1
             } else {
-                right = mid
+                high = mid
             }
         }
-
-        tails[left] = h
-        if (left == size) {
-            size++
-        }
+        tails[low] = h
+        if (low == size) size++
     }
 
     return size
