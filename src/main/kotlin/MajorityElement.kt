@@ -78,3 +78,20 @@ fun majorityElement(nums: IntArray): Int {
 
     return currentCandidate
 }
+
+private fun majorityElement2(nums: IntArray): Int {
+    var votes = 1
+    var num = nums[0]
+    for (i in 1 until nums.size) {
+        if (num != nums[i]) votes--
+        else votes++
+
+        if (votes == 0) {
+            votes = 1
+            num = nums[i]
+        }
+    }
+
+    return num
+}
+
