@@ -45,12 +45,17 @@
  * */
 
 fun main() {
-    twoSum2(intArrayOf(2,7,11,15, 16, 18, 22), 23).printArr()
-    //twoSum(intArrayOf(2,3,4), 6).printArr()
-    //twoSum(intArrayOf(-1,0), -1).printArr()
+    twoSum(intArrayOf(2,7,11,15, 16, 18, 22), 23).printArr()
+    twoSum(intArrayOf(2,3,4), 6).printArr()
+    twoSum(intArrayOf(-1,0), -1).printArr()
 }
 
-fun twoSum(numbers: IntArray, target: Int): IntArray {
+private fun twoSum(numbers: IntArray, target: Int): IntArray {
+    var res = intArrayOf(-1, -1)
+    return res
+}
+
+fun twoSum1(numbers: IntArray, target: Int): IntArray {
     if (numbers.size == 2) return intArrayOf(1, 2)
 
     val answer = IntArray(2) { 0 }
