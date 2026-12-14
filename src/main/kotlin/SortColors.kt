@@ -25,6 +25,25 @@ fun main() {
     arr2.printArr()
 }
 
+private fun sortColors(nums: IntArray) {
+    var c0 = 0
+    var c1 = 0
+    var c2 = 0
+    for (c in nums) {
+        if (c == 0) c0++ else if (c == 1) c1++ else c2++
+    }
+    for (i in 0 until c0) {
+        nums[i] = 0
+    }
+    for (i in c0 until c0 + c1) {
+        nums[i] = 1
+    }
+    for (i in c0 + c1 until c0 + c1 + c2) {
+        nums[i] = 2
+    }
+}
+
+
 private fun sortColors1(nums: IntArray): Unit {
     for (i in 1 until nums.size) {
         for (j in i downTo 1) {
@@ -54,7 +73,7 @@ private fun sortColors2(nums: IntArray): Unit {
     }
 }
 
-private fun sortColors(nums: IntArray): Unit {
+private fun sortColors3(nums: IntArray): Unit {
     qsort(nums, 0, nums.size - 1)
 }
 
