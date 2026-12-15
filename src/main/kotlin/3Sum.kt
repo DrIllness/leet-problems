@@ -52,7 +52,11 @@ fun main() {
     println(threeSum(intArrayOf(0,0,0,0)))
 }
 
-fun threeSum(nums: IntArray): List<List<Int>> {
+private fun threeSum(nums: IntArray): List<List<Int>> {
+    return emptyList()
+}
+
+private fun threeSum1(nums: IntArray): List<List<Int>> {
     val ans: MutableList<List<Int>> = ArrayList()
     Arrays.sort(nums)
 
