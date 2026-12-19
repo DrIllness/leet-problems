@@ -32,33 +32,96 @@
  * */
 
 fun main() {
-    println(maxProduct(intArrayOf(2,3,-2,4)))
-    println(maxProduct(intArrayOf(-2,0,-1)))
-    println(maxProduct(intArrayOf(-3,-1,-1)))
-    println(maxProduct(intArrayOf(3,-1,4)))
-    println(maxProduct(intArrayOf(2,-5,-2,-4,3)))
+    println(maxProduct(intArrayOf(2, 3, -2, 4)))
+    println(maxProduct(intArrayOf(-2, 0, -1)))
+    println(maxProduct(intArrayOf(-3, -1, -1)))
+    println(maxProduct(intArrayOf(3, -1, 4)))
+    println(maxProduct(intArrayOf(2, -5, -2, -4, 3)))
     println(maxProduct(intArrayOf(-2)))
-    println(maxProduct(intArrayOf(-1,0,-2,2)))
+    println(maxProduct(intArrayOf(-1, 0, -2, 2)))
+    println(maxProduct(intArrayOf(-3,0,1,-2)))
+    println(maxProduct(intArrayOf(0,1,0)))
+    println(maxProduct(intArrayOf(-1,-2,-3,0)))
 }
 
 private fun maxProduct(nums: IntArray): Int {
+    var max = Int.MIN_VALUE
+    var prefix = 1
+    var suffix = 1
+
+    for (i in nums.indices) {
+        prefix *= nums[i]
+        suffix *= nums[nums.size - 1 - i]
+        max = maxOf(prefix, suffix, max)
+
+        if (prefix == 0) prefix = 1
+        if (suffix == 0) suffix = 1
+    }
+
+    return max
+}
+
+private fun maxProduct2(nums: IntArray): Int {
+    fun maxProdInSegment(start: Int, end: Int): Int {
+        var max = Int.MIN_VALUE
+        var i = start
+        var j = end
+        var prod = 1
+
+        while (i <= j) {
+            prod *= nums[i++]
+            max = maxOf(max, prod)
+        }
+        i = start
+        prod = 1
+        while (i <= j) {
+            prod *= nums[j--]
+            max = maxOf(max, prod)
+        }
+
+        return max
+    }
+
+    val zero = hashSetOf<Pair<Int, Int>>()
+    var zeroIdx = 0
+    for ((idx, num) in nums.withIndex()) {
+        if (num == 0) {
+            zero.add(zeroIdx to idx - 1)
+            zeroIdx = idx + 1
+        }
+    }
+    if (zeroIdx != 0) {
+        zero.add(zeroIdx to nums.size - 1)
+    }
+
+    var max = if (zero.isNotEmpty()) 0 else nums[0]
+    if (zero.isNotEmpty()) {
+        for (p in zero) {
+            max = maxOf(maxProdInSegment(p.first, p.second), max, 0)
+        }
+    } else {
+        max = maxOf(maxProdInSegment(0, nums.size - 1))
+    }
+
+    return max
+}
+
+private fun maxProduct1(nums: IntArray): Int {
     var max = nums[0]
     var currMaxNeg: Int? = null
-    var currMax = 1
     var prod = 1
     for (i in 0 until nums.size) {
         if (nums[i] == 0) {
-            currMax = 1
             prod = 1
             currMaxNeg = null
             max = maxOf(0, max)
         } else {
             prod *= nums[i]
-            max = maxOf(maxOf(prod, prod / currMax, prod / (currMaxNeg ?: 1)), max)
             if (prod < 0) {
+                max = maxOf(maxOf(prod, prod / (currMaxNeg ?: 1)), max)
                 currMaxNeg = maxOf(prod, currMaxNeg ?: Int.MIN_VALUE)
             } else {
-                currMax = maxOf(prod, currMax)
+                max = maxOf(prod, max)
             }
         }
 
